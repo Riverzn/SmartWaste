@@ -1,0 +1,6 @@
+node_modules/
+dist/
+build/
+video/out/
+*:Zone.Identifier
+.env
