@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Map, LineChart as LineIcon, Cpu, FileText, Download, LogOut, BatteryLow, Battery, Signal, TriangleAlert } from 'lucide-react';
 import { useStore } from '../../data/store';
+import { useAuth } from '../../data/auth';
 import { FACILITIES, USERS } from '../../data/seed';
 import { STATUS, statusOf, timeAgo, fmtTime } from '../../lib/status';
 import { Button, ErrorBanner, StatusGlyph, StatusPill, cx } from '../../components/ui';
@@ -19,6 +20,9 @@ const LINE_COLORS = ['#1F2933', '#2C6E9E', '#26844B'];
 
 export default function Dasbor() {
   const { sensors, reports, loading, netError, retry, now, showToast } = useStore();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const signOut = () => { logout(); navigate('/masuk', { replace: true }); };
   const [sel, setSel] = useState(null);
   const [exporting, setExporting] = useState(false);
   const avg = Math.round(sensors.reduce((a, s) => a + s.fill, 0) / sensors.length);
@@ -74,14 +78,14 @@ export default function Dasbor() {
         </nav>
         <div className="mt-auto border-t border-white/10 px-2 pt-4">
           <p className="text-sm font-bold">{USERS.pengelola.name}</p><p className="text-xs text-asphalt-300">{USERS.pengelola.sub}</p>
-          <Link to="/" className="mt-3 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-asphalt-200 hover:text-white"><LogOut className="h-4 w-4" aria-hidden />Keluar</Link>
+          <button type="button" onClick={signOut} className="mt-3 inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-asphalt-200 hover:text-white"><LogOut className="h-4 w-4" aria-hidden />Keluar</button>
         </div>
       </aside>
 
       <main className="mx-auto max-w-[1180px] px-4 pb-16 md:px-8">
         <header id="ringkasan" className="flex flex-wrap items-end justify-between gap-4 pb-6 pt-6 lg:pt-10">
           <div>
-            <div className="mb-3 flex items-center gap-2 lg:hidden"><img src="./icon.svg" alt="" className="h-8 w-8" /><span className="font-extrabold">SmartWaste</span><Link to="/" className="ml-auto text-sm font-semibold text-asphalt-600 underline">Keluar</Link></div>
+            <div className="mb-3 flex items-center gap-2 lg:hidden"><img src="./icon.svg" alt="" className="h-8 w-8" /><span className="font-extrabold">SmartWaste</span><button type="button" onClick={signOut} className="ml-auto text-sm font-semibold text-asphalt-600 underline">Keluar</button></div>
             <h1 className="text-xl font-extrabold">Kondisi InfinITS Park</h1>
             <p className="mt-1 text-sm text-asphalt-600">Uji coba 3 unit sensor. Diperbarui pukul {fmtTime(now)}.</p>
           </div>
