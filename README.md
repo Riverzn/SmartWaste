@@ -1,17 +1,22 @@
 # SmartWaste InfinITS Park
-## Tim (Kelompok 10)
- 
+
+Prototipe aplikasi web untuk memantau tingkat isi tempat sampah secara real-time di **InfinITS Park (Danau 8 ITS)**, taman danau berbentuk angka 8 di depan Tower 2 ITS. Dibuat untuk Final Project mata kuliah Smart City (Kelompok 11), pilar **Smart Environment**.
+
+Setiap tempat sampah dipasangi sensor ultrasonik di tutupnya. ESP32 menghitung persentase isi, lalu modul LoRa RFM95W mengirimnya lewat **LoRaWAN** ke gateway (rencana di atap Tower 2), diteruskan network server (misalnya The Things Network atau ChirpStack) ke ThingsBoard. Aplikasi ini menampilkan data tersebut kepada tiga kelompok pengguna: warga, petugas kebersihan, dan pengelola.
+
+> Semua data di repo ini adalah **simulasi**. Aplikasi belum tersambung ke ThingsBoard atau perangkat asli.
+
+Demo: https://riverzn.github.io/SmartWaste/
+
+## Tim (Kelompok 11)
+
 | Nama | NRP |
 | --- | --- |
 | Kanafira Vanesha Putri | 5027241010 |
 | Adiwidya Budi Pratama | 5027241012 |
 | S. Farhan Baig | 5027241097 |
 
-Prototipe aplikasi web untuk memantau tingkat isi tempat sampah secara real-time di **InfinITS Park (Danau 8 ITS)**. Dibuat untuk Final Project mata kuliah Smart City, pilar **Smart Environment**.
-
-Setiap tempat sampah dipasangi sensor ultrasonik di tutupnya. ESP32 menghitung persentase isi, lalu modul LoRa RFM95W mengirimnya lewat **LoRaWAN** ke gateway (rencana di atap Tower 2), diteruskan network server (misalnya The Things Network atau ChirpStack) ke ThingsBoard. Aplikasi ini menampilkan data tersebut kepada tiga kelompok pengguna: warga, petugas kebersihan, dan pengelola.
-
-> Semua data di repo ini adalah **simulasi**. Aplikasi belum tersambung ke ThingsBoard atau perangkat asli.
+Departemen Teknologi Informasi, Institut Teknologi Sepuluh Nopember (ITS). Konsep SmartWaste mengacu pada proposal Kelompok 34.
 
 ## Fitur
 
@@ -57,8 +62,8 @@ Status tidak hanya dibedakan lewat warna. Setiap status juga punya label teks da
 **Prasyarat:** Node.js **20.19+** atau **22.12+**. Cek dengan `node -v`.
 
 ```bash
-git clone https://github.com/<username>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/Riverzn/SmartWaste.git
+cd SmartWaste
 npm install
 npm run dev
 ```
@@ -134,6 +139,8 @@ npx remotion studio                                   # pratinjau
 npx remotion render SmartWaste out/SmartWaste_FP_Kelompok11.mp4
 node scripts/export-text.mjs                          # SRT + naskah narasi
 ```
+
+Kalau suara AI diganti rekaman sendiri, taruh file `.mp3` dengan nama yang sama di `video/public/vo/` (misalnya `pembuka_00.mp3`), lalu jalankan `node scripts/measure-vo.mjs` dari folder `video` supaya durasi dan timeline ikut menyesuaikan. Setelah itu render ulang dan jalankan `export-text.mjs`.
 
 ## Struktur folder
 
