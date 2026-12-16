@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { FileText, Truck, LayoutDashboard, ChevronRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { FileText, LogOut, ChevronRight } from 'lucide-react';
 import { useStore } from '../../data/store';
+import { useAuth } from '../../data/auth';
 import { USERS } from '../../data/seed';
-import { EmptyState, ListSkeleton, SegmentedTabs, cx } from '../../components/ui';
+import { Button, EmptyState, ListSkeleton, SegmentedTabs, cx } from '../../components/ui';
 import { NotifButton, PageHeader } from '../../components/Shared';
 import { ReportProgress } from './LaporTerkirim';
 import { timeAgo } from '../../lib/status';
@@ -23,6 +24,8 @@ export function Toggle({ checked, onChange, label, hint }) {
 
 export default function Saya() {
   const { reports, sensors, loading, simulate, setSimulate, netError, setNetError } = useStore();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [tab, setTab] = useState('aktif');
   const mine = reports.filter((r) => r.mine);
   const list = mine.filter((r) => (tab === 'aktif' ? r.status !== 'selesai' : r.status === 'selesai'));
@@ -68,13 +71,11 @@ export default function Saya() {
           )}
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-md font-bold">Masuk sebagai peran lain</h2>
-          <p className="mt-1 text-sm text-asphalt-600">Untuk uji coba dan demo.</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            <Link to="/petugas" className="flex min-h-[56px] items-center gap-3 rounded-md bg-white px-4 font-semibold ring-1 ring-inset ring-asphalt-200 hover:ring-asphalt-400"><Truck className="h-5 w-5 text-asphalt-600" aria-hidden />Petugas kebersihan</Link>
-            <Link to="/pengelola" className="flex min-h-[56px] items-center gap-3 rounded-md bg-white px-4 font-semibold ring-1 ring-inset ring-asphalt-200 hover:ring-asphalt-400"><LayoutDashboard className="h-5 w-5 text-asphalt-600" aria-hidden />Pengelola / DLH</Link>
-          </div>
+        <section className="mt-10 border-t border-asphalt-200 pt-6">
+          <h2 className="text-md font-bold">Akun</h2>
+          <p className="mt-1 text-sm text-asphalt-600">Keluar untuk mengakhiri sesi sebelum masuk dengan peran lain.</p>
+          <Button variant="secondary" icon={LogOut} className="mt-4"
+            onClick={() => { logout(); navigate('/masuk', { replace: true }); }}>Keluar</Button>
         </section>
 
         <section className="mt-10 divide-y divide-asphalt-200 border-y border-asphalt-200">

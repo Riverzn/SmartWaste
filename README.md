@@ -111,7 +111,15 @@ Proyek ini memakai `base: './'` dan hash router, jadi folder `dist/` bisa langsu
 
 ## Cara mencoba
 
-1. Di halaman pembuka, pilih peran **Warga**, **Petugas kebersihan**, atau **Pengelola / DLH**.
+1. Pilih peran **Warga**, **Petugas kebersihan**, atau **Pengelola / DLH**, lalu masuk dengan akun demo khusus peran tersebut:
+
+   | Peran | Nama pengguna | Kata sandi |
+   | --- | --- | --- |
+   | Warga | `warga` | `warga123` |
+   | Petugas kebersihan | `petugas` | `petugas123` |
+   | Pengelola / DLH | `pengelola` | `pengelola123` |
+
+   Sesi disimpan di browser. Rute untuk peran lain akan menolak sesi aktif; pilih **Keluar** sebelum masuk dengan akun berbeda. Login ini hanya simulasi prototipe, bukan autentikasi untuk produksi.
 2. Di peta, ketuk pilar atau label persen untuk melihat detail. Geser untuk memutar, lalu pakai tombol **3D / Denah** dan zoom di pojok kanan bawah.
 3. Di menu **Saya → Mode demo** ada dua tombol:
    - **Data sensor bergerak:** isi tempat sampah naik pelan-pelan, seperti pembacaan nyata.

@@ -1,6 +1,7 @@
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useStore } from '../data/store';
+import { useAuth } from '../data/auth';
 import { USERS } from '../data/seed';
 import { statusOf } from '../lib/status';
 import { ErrorBanner, cx } from '../components/ui';
@@ -8,6 +9,8 @@ import { SimBadge } from '../components/Shared';
 
 export default function PetugasLayout() {
   const { sensors, reports, deposits, netError, retry } = useStore();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const tabs = [
     { to: '/petugas', end: true, label: 'Prioritas angkut', count: sensors.filter((s) => statusOf(s.fill, s.online) === 'full').length },
     { to: '/petugas/laporan', label: 'Laporan warga', count: reports.filter((r) => r.status !== 'selesai').length },
@@ -21,7 +24,8 @@ export default function PetugasLayout() {
           <img src="./icon.svg" alt="" className="h-9 w-9" />
           <div className="min-w-0 flex-1"><p className="truncate font-bold">{u.name}</p><p className="truncate text-sm text-asphalt-200">{u.sub}</p></div>
           <span className="hidden sm:inline"><SimBadge /></span>
-          <Link to="/" aria-label="Keluar" className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"><LogOut className="h-5 w-5" aria-hidden /></Link>
+          <button type="button" onClick={() => { logout(); navigate('/masuk', { replace: true }); }} aria-label="Keluar"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"><LogOut className="h-5 w-5" aria-hidden /></button>
         </div>
         <nav aria-label="Menu petugas" className="mx-auto max-w-5xl overflow-x-auto px-2 scrollbar-none md:px-6">
           <ul className="flex">
