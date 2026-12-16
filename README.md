@@ -1,6 +1,13 @@
 # SmartWaste InfinITS Park
+## Tim (Kelompok 10)
+ 
+| Nama | NRP |
+| --- | --- |
+| Kanafira Vanesha Putri | 5027241010 |
+| Adiwidya Budi Pratama | 5027241012 |
+| S. Farhan Baig | 5027241097 |
 
-Prototipe aplikasi web untuk memantau tingkat isi tempat sampah secara real-time di **InfinITS Park (Danau 8 ITS)**, taman danau berbentuk angka 8 di depan Tower 2 ITS. Dibuat untuk Final Project mata kuliah Smart City (Kelompok 11), pilar **Smart Environment**.
+Prototipe aplikasi web untuk memantau tingkat isi tempat sampah secara real-time di **InfinITS Park (Danau 8 ITS)**. Dibuat untuk Final Project mata kuliah Smart City, pilar **Smart Environment**.
 
 Setiap tempat sampah dipasangi sensor ultrasonik di tutupnya. ESP32 menghitung persentase isi, lalu modul LoRa RFM95W mengirimnya lewat **LoRaWAN** ke gateway (rencana di atap Tower 2), diteruskan network server (misalnya The Things Network atau ChirpStack) ke ThingsBoard. Aplikasi ini menampilkan data tersebut kepada tiga kelompok pengguna: warga, petugas kebersihan, dan pengelola.
 
